@@ -13,7 +13,7 @@ export const clientCaseStudies: ClientCaseStudy[] = [
     slug: 'quiet-horizons',
     title: 'Quiet Horizons TelePsychiatry',
     blurb:
-      'HIPAA-compliant Clinical OS for a concierge psychiatric practice. Ambient AI scribe transforms raw WebSocket audio into signed SOAP notes with zero draft-state writes; immutable audit trail enforced at the schema layer.',
+      'HIPAA-compliant Clinical OS for a concierge psychiatric practice. AI dictation scribe turns live WebSocket dictation into SOAP notes the clinician signs, with nothing written until save and an append-only audit trail.',
     stack: ['Angular 21', 'NestJS', 'Drizzle', 'Vertex AI Gemini', 'GCP BAA'],
     detailHref: '/work/quiet-horizons',
     accent: '#8EE6C8',
@@ -31,8 +31,8 @@ export const clientCaseStudies: ClientCaseStudy[] = [
     slug: 'really-global',
     title: 'Really Global',
     blurb:
-      "Contract engineering for a health-tech platform, as a founding senior full-stack developer: booking and payments features across a Django/Celery backend and a Next.js/TypeScript/GraphQL frontend, shipped through the client's PR review, Jest/Playwright suites and CI gates.",
-    stack: ['Django', 'Celery', 'Next.js', 'TypeScript', 'GraphQL', 'Azure', 'Jest', 'Playwright'],
+      "Contract engineering for a health-tech platform, as a founding senior full-stack developer: booking and payments features across a Django backend and a Next.js/TypeScript/GraphQL frontend, shipped through the client's PR review, Jest/Playwright suites and CI gates.",
+    stack: ['Django', 'Next.js', 'TypeScript', 'GraphQL', 'Azure', 'Jest', 'Playwright'],
     accent: '#9FB4FF',
   },
 ]

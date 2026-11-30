@@ -6,7 +6,7 @@ function RequestPathDiagram() {
       viewBox="0 0 680 320"
       className="w-full rounded-[var(--radius-md)] border border-white/10 bg-white/[0.02]"
       role="img"
-      aria-label="PureTome request path: the React web client calls the Express API, which owns MongoDB, the only database, and writes each turn before confirming it. The API sends the stateless AI service (NestJS and LangGraph, no database) a turn briefing and the whole manuscript. The AI service calls a model routing layer where each of 31 call sites is sent to Gemini or Claude by config. Audiobook renders and conversation-summary folding run over Pub/Sub."
+      aria-label="PureTome request path: the React web client calls the Express API, which owns MongoDB, the only database, and writes each turn before confirming it. The API sends the stateless AI service (NestJS and LangGraph, no database) a turn briefing and the whole manuscript. The AI service calls a model routing layer where every text-generation call site is sent to Gemini or Claude by config. Audiobook renders and conversation-summary folding run over Pub/Sub."
     >
       <defs>
         <marker id="arrow-pt-path" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -176,7 +176,7 @@ export const puretome: ClientCaseStudyContent = {
           so the prefix stays stable and Gemini&rsquo;s implicit cache serves about 80% of input
           tokens. Retrieval is skipped for books up to 150k words; longer books get a BM25
           chapter selection, gated by its own eval. The manuscript comes from an API endpoint
-          with ETag/304 and an LRU cache, and billing prices cached tokens correctly. On the
+          with ETag/304 and an LRU cache, and billing counts cached input at a tenth toward the large-input surcharge. On the
           shipped code path the eval scored 100% with no invented answers.
         </p>
 
@@ -201,7 +201,7 @@ export const puretome: ClientCaseStudyContent = {
         </p>
 
         <p className="mt-6">
-          <strong>Model routing per call site.</strong> Each of the 31 model call sites names its
+          <strong>Model routing per call site.</strong> Every text-generation call site names its
           feature, and one config entry per feature moves it between Gemini and Claude, validated
           at boot so a bad entry fails startup. A 146-case eval, judged pairwise in both orders by
           models from two vendors and checked against a same-model noise floor, chose what moved:

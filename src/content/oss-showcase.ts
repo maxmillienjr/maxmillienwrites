@@ -69,6 +69,6 @@ export const ossShowcase: OssShowcase[] = [
     ],
     githubUrl: 'https://github.com/maxmillienjr/realtime-voice-infra',
     detailHref: '/work/oss/realtime-voice-infra',
-    extractedFrom: "Extracted from Quiet Horizons' ambient scribe pipeline.",
+    extractedFrom: "Extracted from Quiet Horizons' dictation scribe pipeline.",
   },
 ]

@@ -99,7 +99,7 @@ export const realtimeVoiceInfra: OssContent = {
   ),
   extractionNote: (
     <p>
-      Extracted from Quiet Horizons&rsquo; ambient scribe pipeline per the Sanitization Rule.
+      Extracted from Quiet Horizons&rsquo; dictation scribe pipeline per the Sanitization Rule.
       Transport shape, back-pressure strategy, and the stateless inference contract are real;
       prompt templates and extraction schemas are generic.
     </p>
