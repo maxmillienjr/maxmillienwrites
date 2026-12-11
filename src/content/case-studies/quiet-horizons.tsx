@@ -6,7 +6,7 @@ function ScribePipelineDiagram() {
       viewBox="0 0 680 320"
       className="w-full rounded-[var(--radius-md)] border border-white/10 bg-white/[0.02]"
       role="img"
-      aria-label="Quiet Horizons ambient scribe pipeline: the clinician speaks; a browser AudioWorklet encodes PCM16 audio at 16 kHz; Socket.IO streams chunks to the backend over a Firebase-authenticated namespace; Google Cloud Speech produces a streaming transcript, which is encrypted and persisted as an immutable row; Vertex AI Gemini formats the transcript into a SOAP note on a stateless call; the clinician reviews in a Tiptap editor and saves, which writes a single immutable encrypted note row and appends an audit-log entry."
+      aria-label="Quiet Horizons dictation scribe pipeline: the clinician speaks; a browser AudioWorklet encodes PCM16 audio at 16 kHz; Socket.IO streams chunks to the backend over a Firebase-authenticated namespace; Google Cloud Speech produces a streaming transcript, which is encrypted and persisted as a row; Vertex AI Gemini formats the transcript into a SOAP note on a stateless call; the clinician reviews in a Tiptap editor and saves, which writes a single immutable encrypted note row and appends an audit-log entry."
     >
       <defs>
         <marker id="arrow-qh-scribe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -41,7 +41,7 @@ function ScribePipelineDiagram() {
 
         <rect x="500" y="150" width="160" height="56" rx="8" fill="none" stroke="#F5F4F0" strokeOpacity="0.3" />
         <text x="580" y="176" textAnchor="middle">Transcript</text>
-        <text x="580" y="192" textAnchor="middle" fillOpacity="0.6">encrypted · immutable</text>
+        <text x="580" y="192" textAnchor="middle" fillOpacity="0.6">encrypted · append-only</text>
 
         <rect x="290" y="150" width="160" height="56" rx="8" fill="none" stroke="#8EE6C8" strokeOpacity="0.6" />
         <text x="370" y="176" textAnchor="middle">Vertex AI Gemini</text>
@@ -58,7 +58,7 @@ function ScribePipelineDiagram() {
 
         <rect x="210" y="254" width="260" height="56" rx="8" fill="none" stroke="#8EE6C8" strokeOpacity="0.7" />
         <text x="340" y="280" textAnchor="middle">Signed note</text>
-        <text x="340" y="296" textAnchor="middle" fillOpacity="0.6">immutable INSERT · audit appended</text>
+        <text x="340" y="296" textAnchor="middle" fillOpacity="0.6">INSERT only · audit appended</text>
       </g>
     </svg>
   )
@@ -111,7 +111,7 @@ function AuditDiagram() {
 
         <rect x="20" y="194" width="170" height="56" rx="8" fill="none" stroke="#F5F4F0" strokeOpacity="0.3" />
         <text x="105" y="220" textAnchor="middle">note v1</text>
-        <text x="105" y="236" textAnchor="middle" fillOpacity="0.6">immutable</text>
+        <text x="105" y="236" textAnchor="middle" fillOpacity="0.6">append-only</text>
 
         <rect x="260" y="194" width="170" height="56" rx="8" fill="none" stroke="#F5F4F0" strokeOpacity="0.3" />
         <text x="345" y="220" textAnchor="middle">addendum</text>
@@ -144,12 +144,12 @@ export const quietHorizons: ClientCaseStudyContent = {
       </p>
       <p className="mt-3">
         <span className="font-mono text-[color:var(--color-accent)]">Quiet Horizons</span> is a
-        clinical operating system for that practice: an ambient scribe that captures session
-        audio, produces a SOAP-structured draft, and lets the clinician review and sign it off
+        clinical operating system for that practice: a dictation scribe that captures the
+        provider&rsquo;s dictation, produces a SOAP-structured draft, and lets the clinician review and sign it off
         before anything hits the record. Under the hood, every clinical write is encrypted at the
-        application boundary, every table that holds PHI is append-only by schema, every
+        application boundary, every clinical table is append-only by code path, every
         correction becomes a linked addendum instead of a mutation, and every service in the
-        stack sits under a single Business Associate Agreement. The ambient part is the feature
+        stack sits under a single Business Associate Agreement. The scribe is the feature
         the clinician sees; the rest is what makes it safe to ship.
       </p>
     </>
@@ -162,13 +162,14 @@ export const quietHorizons: ClientCaseStudyContent = {
     walkthrough: (
       <>
         <p>
-          <strong>Ciphertext-only PHI at the database edge.</strong> Clinical notes, session
+          <strong>Ciphertext-only clinical records at the database edge.</strong> Clinical notes, session
           transcripts, and intake submissions are all encrypted with AES-256-GCM at the
           application layer before Drizzle ever sees them. A single{' '}
           <code>CryptoService</code> is the only code path that handles plaintext; everything
           else downstream (ORM, Postgres, backups, read replicas) operates on ciphertext
           plus an IV and auth tag. Plaintext exists only in process memory during a request, and
-          only long enough to serialize an authenticated response.
+          only long enough to serialize an authenticated response. Demographics (name, email,
+          date of birth, phone) are plain columns under Cloud SQL&rsquo;s default disk encryption.
         </p>
         <p className="mt-3">
           The trade-off: encrypted columns aren&rsquo;t searchable. We pay that cost
@@ -178,12 +179,12 @@ export const quietHorizons: ClientCaseStudyContent = {
         </p>
 
         <p className="mt-6">
-          <strong>Ambient scribe pipeline.</strong> The clinician starts a dictation from the
+          <strong>Dictation scribe pipeline.</strong> The clinician starts a dictation from the
           workspace. A browser <code>AudioWorklet</code> resamples microphone input to
           16&nbsp;kHz PCM16 (the format Cloud Speech expects), and a Socket.IO namespace
           streams chunks to the backend under a per-socket Firebase-token check. Cloud Speech
           returns interim and final transcript segments in real time; the final transcript is
-          encrypted and persisted as an immutable row keyed to the appointment.
+          encrypted and persisted as a row keyed to the appointment.
         </p>
         <p className="mt-3">
           Formatting is a separate, <em>stateless</em> call. The transcript goes to Vertex AI
@@ -195,15 +196,14 @@ export const quietHorizons: ClientCaseStudyContent = {
         </p>
 
         <p className="mt-6">
-          <strong>Zero-draft writes, immutable by schema.</strong> There is no drafts table. The
+          <strong>Zero-draft writes, append-only by code path.</strong> There is no drafts table. The
           AI-formatted note lives in browser session storage only; if the tab closes, the draft
           is gone, and the encrypted transcript remains as the source of truth. A note exists in
           the clinical record only after the clinician saves, and at that moment the save is
           atomic: encrypt the payload, INSERT into an append-only notes table that has no{' '}
           <code>updatedAt</code> column, update the paired appointment&rsquo;s status, and
-          append an audit-log row for the action. SQL-level immutability, not policy-level
-          immutability: there is no code path that could modify a persisted note even if
-          someone asked for one.
+          append an audit-log row for the action. Append-only by code path: there is no route that
+          modifies a persisted note, though no database rule enforces it.
         </p>
         <p className="mt-3">
           Corrections use the addendum pattern. A new row, same table, typed as an addendum,
@@ -263,15 +263,14 @@ export const quietHorizons: ClientCaseStudyContent = {
   impact: (
     <>
       <p>
-        <strong>In-session charting replaces after-hours pajama time.</strong> The clinician
-        ends the appointment with a reviewable SOAP draft already on screen; the review-and-sign
-        step takes minutes instead of the hour-plus of post-hoc dictation most psychiatric
-        practices quietly absorb. That shift is the product; everything else supports it.
+        <strong>The draft is ready when the session ends.</strong> The clinician
+        ends the appointment with a reviewable SOAP draft already on screen, so review and
+        sign-off happen while the session is fresh. That shift is the product; everything else
+        supports it.
       </p>
       <p className="mt-3">
-        The schema-level immutability eliminates an entire class of chart-tamper disputes: there
-        is no &ldquo;who edited this, when&rdquo; question because the SQL layer does not permit
-        the edit. The single-BAA posture collapses annual compliance from a multi-vendor audit
+        The append-only design removes a class of chart-tamper disputes: the application has no
+        route that edits a saved note, and every action writes an audit row. The single-BAA posture collapses annual compliance from a multi-vendor audit
         into a single one. And the extracted <code>secure-data-vault</code> layer keeps the door
         open to multi-tenant or multi-region deployment without touching the rest of the system.
       </p>
@@ -281,7 +280,7 @@ export const quietHorizons: ClientCaseStudyContent = {
     <p>
       Quiet Horizons was architected and built under PureTome Labs (a C2C engagement, one
       architect-builder, not a staffing layer). If you&rsquo;re operating a clinical or
-      otherwise-regulated practice and want an ambient AI workflow that treats the compliance
+      otherwise-regulated practice and want an AI dictation workflow that treats the compliance
       surface as a first-class constraint, not a retrofit, a 30-minute architecture call
       is a reasonable first move.
     </p>
