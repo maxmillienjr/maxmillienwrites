@@ -46,6 +46,15 @@
             "value": "application/xml"
           }
         ]
+      },
+      {
+        "source": "/work/quiet-horizons",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
       }
     ]
   },
