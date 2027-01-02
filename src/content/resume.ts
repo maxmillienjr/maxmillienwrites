@@ -60,7 +60,7 @@ export const resume: Resume = {
   github: 'github.com/maxmillienjr',
   pdfHref: '/resume/Millien-Max-2026.pdf',
   summary:
-    'Full-stack and platform engineer who builds and operates production AI systems end-to-end. Recent work includes a hybrid retrieval engine over a knowledge graph and vector store, agent orchestration on LangGraph, and a HIPAA telehealth platform running under a BAA. Enterprise delivery background across healthcare, security systems, and telecom cloud infrastructure, with Kubernetes, Terraform, and CI/CD ownership at each. Owns systems from architecture through production support, and works directly with the people who depend on them.',
+    'Full-stack and platform engineer who builds and operates production AI systems end-to-end. Recent work includes a hybrid retrieval engine over a knowledge graph and vector store, agent orchestration on LangGraph, and a HIPAA telehealth platform running under a BAA. Enterprise delivery background across healthcare, security systems, and telecom cloud infrastructure. Led engineering at SBE Vision, including its Kubernetes and GitLab CI infrastructure, and now runs production services on Cloud Run with Terraform and GitHub Actions. Owns systems from architecture through production support, and works directly with the people who depend on them.',
   skills: [
     {
       label: 'AI & Data Intelligence',

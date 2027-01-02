@@ -1,10 +1,11 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { Container } from '../ui/Container'
 import { isLabs, getLinkedInUrl } from '../../lib/tenant'
 
 export function Footer() {
   const labs = isLabs()
   const linkedInUrl = getLinkedInUrl()
+  const onResume = useLocation({ select: (l) => l.pathname.startsWith('/resume') })
   return (
     <footer className="mt-[var(--space-16)] border-t border-white/5 bg-[color:var(--color-bg)] py-[var(--space-12)] text-sm text-[color:var(--color-fg)]/75">
       <Container>
@@ -56,7 +57,7 @@ export function Footer() {
 
         <div className="mt-[var(--space-6)] flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-[color:var(--color-muted)]">
           <span>© 2026 PureTome Labs</span>
-          {!labs && (
+          {!labs && !onResume && (
             <Link to="/author" className="hover:text-[color:var(--color-fg)]">
               Also an author →
             </Link>
