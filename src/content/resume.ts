@@ -188,12 +188,12 @@ export const resume: Resume = {
       start: '2016',
       end: '2018',
       bullets: [
-        "Partnered with an IBM solutions engineer to design and ship a custom integration between the platform and IBM DOORS, coordinating across two companies' engineering teams to get it running in the customer's environment.",
         'Led a team of 11 developers (across 3 time zones), directed agile processes, and architected microservice infrastructure across GKE and on-prem Kubernetes clusters, integrating GitLab CI/Nexus pipelines.',
         'Designed and developed a modular Angular/TypeScript UI toolkit leveraging Material Design/Tachyons/D3.js, standardizing UX and cutting design-to-development time. The service layer consisted of 10+ microservices built with Spring Boot, Nest.js, and Koa.js, along with Postgres for persistence.',
         'Wrote an automation framework using Node/MongoDB that used Testcafe and Maven Surefire to provide nightly results on e2e testing of microservices. Service logging was performed using the ELK stack with Filebeat.',
         'Configured registries for Docker, npm, Helm, and Maven, streamlining DX and cutting build times.',
         'Implemented an out-of-stack identity provider/management service for authentication (OAuth2, JWT).',
+        'Worked with an IBM solutions engineer over three months to integrate the platform with IBM DOORS.',
       ],
     },
     {
